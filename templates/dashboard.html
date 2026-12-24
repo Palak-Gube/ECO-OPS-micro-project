@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoOps — Sustainability Analysis Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header>
+      <h1>EcoOps Sustainability Dashboard</h1>
+      <p>Weighted ensemble output across XGBoost, Random Forest, and Ridge.</p>
+    </header>
+
+    <div class="dashboard-grid">
+      <div class="grid-item left-column">
+        <div class="card final-prediction-card">
+          <span class="score-label">Predicted Site EUI</span>
+          <span class="final-prediction-text" id="final-prediction">--</span>
+          <span class="final-confidence-text">
+            kBtu/ft2 | Efficiency Band: <span id="efficiency-band">--</span> |
+            Confidence: <span id="confidence-score">--</span>%
+          </span>
+        </div>
+
+        <div class="card">
+          <h2>Model Output Summary</h2>
+          <div class="score-grid">
+            <div class="score-card xgb">
+              <span class="score-label">XGBoost Regressor</span>
+              <span class="score-value" id="xgb-score">--</span>
+              <span class="score-unit">kBtu/ft2</span>
+            </div>
+            <div class="score-card cnn">
+              <span class="score-label">Random Forest</span>
+              <span class="score-value" id="rf-score">--</span>
+              <span class="score-unit">kBtu/ft2</span>
+            </div>
+            <div class="score-card ridge">
+              <span class="score-label">Ridge Regressor</span>
+              <span class="score-value" id="ridge-score">--</span>
+              <span class="score-unit">kBtu/ft2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Interpretation</h2>
+          <p id="description-text">Run a prediction from the form to populate this section.</p>
+        </div>
+      </div>
+
+      <div class="grid-item right-column">
+        <div class="card chart-card">
+          <h2>Model Comparison</h2>
+          <div class="chart-container">
+            <canvas id="modelBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h2>Efficiency Breakdown</h2>
+          <div class="chart-container donut-container">
+            <canvas id="efficiencyDonutChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <a href="/form">Return to Building Input Form</a>
+    </footer>
+  </div>
+
+  <script>
+    let barChart;
+    let donutChart;
+
+    function interpretationText(band, eui) {
+      if (band === "Excellent") return `EUI ${eui.toFixed(2)} indicates strong operational efficiency and low relative risk.`;
+      if (band === "Moderate") return `EUI ${eui.toFixed(2)} is in a mid band. Target HVAC scheduling and envelope losses first.`;
+      return `EUI ${eui.toFixed(2)} indicates high energy intensity. Prioritize deep retrofit actions and controls tuning.`;
+    }
+
+    function renderBar(models, ensembleValue) {
+      const ctx = document.getElementById("modelBarChart").getContext("2d");
+      if (barChart) barChart.destroy();
+      const values = [
+        Number(models.xgboost || 0),
+        Number(models.random_forest || 0),
+        Number(models.ridge || 0),
+        Number(ensembleValue || 0),
+      ];
+      const maxVal = Math.max(...values, 1);
+      const minPositive = Math.max(Math.min(...values.filter(v => v > 0)), 1);
+      const useLogScale = maxVal / minPositive > 12;
+
+      barChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["XGBoost", "Random Forest", "Ridge", "Ensemble"],
+          datasets: [{
+            label: "Predicted EUI (kBtu/ft2)",
+            data: values,
+            backgroundColor: ["#fcd34d", "#34d399", "#60a5fa", "#00ff88"],
+            borderColor: ["#fbbf24", "#10b981", "#3b82f6", "#00cc66"],
+            borderWidth: 1.2,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#b8d4c2" } }
+          },
+          scales: {
+            x: {
+              ticks: { color: "#9ad4b7" },
+              grid: { color: "rgba(0,255,136,0.12)" }
+            },
+            y: {
+              type: useLogScale ? "logarithmic" : "linear",
+              beginAtZero: !useLogScale,
+              ticks: { color: "#9ad4b7" },
+              grid: { color: "rgba(0,255,136,0.12)" }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDonut(euiValue) {
+      const ctx = document.getElementById("efficiencyDonutChart").getContext("2d");
+      if (donutChart) donutChart.destroy();
+
+      let efficient = 20;
+      let inefficient = 80;
+      if (euiValue < 50) {
+        efficient = 85; inefficient = 15;
+      } else if (euiValue < 100) {
+        efficient = 55; inefficient = 45;
+      }
+
+      donutChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: ["Efficient", "Inefficient"],
+          datasets: [{
+            data: [efficient, inefficient],
+            backgroundColor: ["#00ff88", "#334155"],
+            borderColor: ["#00cc66", "#64748b"],
+            borderWidth: 1.2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#b8d4c2" } }
+          }
+        }
+      });
+    }
+
+    function applyPrediction(pred) {
+      const models = pred.models || {};
+      const ensemble = pred.ensemble || {};
+      const eui = Number(ensemble.value || 0);
+      const band = ensemble.band || "--";
+      const confidence = Number(ensemble.confidence || 0);
+
+      document.getElementById("final-prediction").innerText = eui.toFixed(2);
+      document.getElementById("xgb-score").innerText = Number(models.xgboost || 0).toFixed(2);
+      document.getElementById("rf-score").innerText = Number(models.random_forest || 0).toFixed(2);
+      document.getElementById("ridge-score").innerText = Number(models.ridge || 0).toFixed(2);
+      document.getElementById("efficiency-band").innerText = band;
+      document.getElementById("confidence-score").innerText = confidence.toFixed(1);
+      document.getElementById("description-text").innerText = interpretationText(band, eui);
+
+      renderBar(models, eui);
+      renderDonut(eui);
+    }
+
+    async function loadPrediction() {
+      const local = localStorage.getItem("latestPrediction");
+      if (local) {
+        applyPrediction(JSON.parse(local));
+        return;
+      }
+      try {
+        const res = await fetch("http://127.0.0.1:5000/latest_prediction");
+        const data = await res.json();
+        if (res.ok && data) {
+          if (data.models && data.ensemble) {
+            applyPrediction(data);
+            return;
+          }
+          const fallback = {
+            models: {
+              xgboost: Number(data.xgb || 0),
+              random_forest: Number(data.rf || 0),
+              ridge: Number(data.ridge || 0),
+            },
+            ensemble: {
+              value: Number(data.ensemble || data.ridge || 0),
+              confidence: Number(data.confidence || 0),
+              band: data.efficiency_band || "Moderate",
+            }
+          };
+          applyPrediction(fallback);
+        }
+      } catch (err) {
+        console.error("Could not load prediction:", err);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadPrediction);
+  </script>
+</body>
+</html>

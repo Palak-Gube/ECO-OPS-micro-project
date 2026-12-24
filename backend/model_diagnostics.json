@@ -1,0 +1,231 @@
+{
+  "top_features": {
+    "xgboost": [
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Zoo",
+        "importance": 0.2664666913770143
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Strip Mall",
+        "importance": 0.17081930652825167
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Retail Store",
+        "importance": 0.1665395884973747
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Energy/Power Station",
+        "importance": 0.13971211760081698
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Drinking Water Treatment & Distribution",
+        "importance": 0.07815705655923623
+      },
+      {
+        "feature": "num__Year Built",
+        "importance": 0.040909262689630736
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Other - Recreation",
+        "importance": 0.03315697414395062
+      },
+      {
+        "feature": "num__Building_Age",
+        "importance": 0.015018338205876345
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Food Service",
+        "importance": 0.014883529256022791
+      },
+      {
+        "feature": "num__Property GFA - Self-Reported (ft\u00b2)",
+        "importance": 0.007838902481053726
+      },
+      {
+        "feature": "cat__Borough_STATEN IS",
+        "importance": 0.0062887555542774
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Other",
+        "importance": 0.0062333474460729964
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Prison/Incarceration",
+        "importance": 0.004489644669630941
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Hospital (General Medical & Surgical)",
+        "importance": 0.004253470565359003
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Laboratory",
+        "importance": 0.0038114287591600126
+      }
+    ],
+    "random_forest": [
+      {
+        "feature": "num__Property GFA - Self-Reported (ft\u00b2)",
+        "importance": 0.5108601723788095
+      },
+      {
+        "feature": "num__Building_Age",
+        "importance": 0.2054135509366536
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Zoo",
+        "importance": 0.15010031502689325
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Energy/Power Station",
+        "importance": 0.06857951841898921
+      },
+      {
+        "feature": "cat__Borough_STATEN IS",
+        "importance": 0.01362564805992121
+      },
+      {
+        "feature": "cat__Borough_BRONX",
+        "importance": 0.011256484388049208
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Food Service",
+        "importance": 0.008338776281851687
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Retail Store",
+        "importance": 0.006256497320553253
+      },
+      {
+        "feature": "cat__Borough_QUEENS",
+        "importance": 0.004950755111439724
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Other - Recreation",
+        "importance": 0.003134728756810568
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Strip Mall",
+        "importance": 0.002640487834287002
+      },
+      {
+        "feature": "cat__Borough_MANHATTAN",
+        "importance": 0.0019419313773065647
+      },
+      {
+        "feature": "cat__Borough_BROOKLYN",
+        "importance": 0.001607894925349134
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Multifamily Housing",
+        "importance": 0.0014324344534126022
+      },
+      {
+        "feature": "num__Occupancy",
+        "importance": 0.0011381734207822256
+      }
+    ],
+    "ridge": [
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Zoo",
+        "importance": 0.2901900508447941
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Energy/Power Station",
+        "importance": 0.1381937468806947
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Food Service",
+        "importance": 0.041180521650680535
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Self-Storage Facility",
+        "importance": 0.018069289660748916
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Non-Refrigerated Warehouse",
+        "importance": 0.016532254449460444
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Parking",
+        "importance": 0.016390418772660207
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Distribution Center",
+        "importance": 0.01531271505850121
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_K-12 School",
+        "importance": 0.01513119504541272
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Pre-school/Daycare",
+        "importance": 0.014827277606616883
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Worship Facility",
+        "importance": 0.014570153055270315
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Office",
+        "importance": 0.014369374543044879
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Multifamily Housing",
+        "importance": 0.014077321109413322
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Residence Hall/Dormitory",
+        "importance": 0.013627276758343177
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Manufacturing/Industrial Plant",
+        "importance": 0.012807748037576635
+      },
+      {
+        "feature": "cat__Primary Property Type - Portfolio Manager-Calculated_Library",
+        "importance": 0.012075973829389196
+      }
+    ]
+  },
+  "office_vs_school_probe": {
+    "xgboost": {
+      "office": 67.05976867675781,
+      "school": 62.910179138183594,
+      "abs_diff": 4.149589538574219
+    },
+    "random_forest": {
+      "office": 69.99787816085706,
+      "school": 74.47351799570801,
+      "abs_diff": 4.475639834850952
+    },
+    "ridge": {
+      "office": 71.8164276727789,
+      "school": 63.29731148215649,
+      "abs_diff": 8.519116190622412
+    }
+  },
+  "prediction_correlation": {
+    "xgboost": {
+      "xgboost": 1.0,
+      "random_forest": 0.8189758287383424,
+      "ridge": 0.29029732292374744
+    },
+    "random_forest": {
+      "xgboost": 0.8189758287383424,
+      "random_forest": 1.0,
+      "ridge": 0.5883194191954204
+    },
+    "ridge": {
+      "xgboost": 0.29029732292374744,
+      "random_forest": 0.5883194191954204,
+      "ridge": 1.0
+    }
+  },
+  "active_models": [
+    "xgboost",
+    "random_forest"
+  ],
+  "dropped_models": [
+    "ridge"
+  ]
+}

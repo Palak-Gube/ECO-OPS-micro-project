@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: #ecf0f1;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* ❌ REMOVE FLEX */
+  /* display: flex; */
+  /* justify-content: center; */
+  /* align-items: center; */
+
+  background-color: #000d04;
+  padding: 2rem 1rem;
+
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 40px, rgba(0,255,136,0.3), transparent),
+    radial-gradient(1px 1px at 80px 100px, rgba(0,200,100,0.2), transparent),
+    radial-gradient(2px 2px at 200px 60px, rgba(0,255,100,0.15), transparent),
+    radial-gradient(1px 1px at 400px 20px, rgba(0,255,136,0.2), transparent),
+    radial-gradient(1.5px 1.5px at 550px 80px, rgba(0,180,80,0.25), transparent);
+  background-size: 600px 600px;
+  animation: stars-move 200s linear infinite;
+}
+
+@keyframes stars-move {
+  from { background-position: 0 0; }
+  to { background-position: 600px 600px; }
+}
+
+
+/* Container */
+/* 🎥 Background video fix */
+video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2; /* 🔥 push behind everything */
+}
+
+/* 🌑 Dark overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+/* 🌿 Main container (form) */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 60px auto;   /* 🔥 proper spacing */
+  padding: 40px;
+  color: white;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ff88;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 18px #00ff88, 0 0 35px #00cc66;
+}
+
+p {
+  color: #b8d4c2;
+  margin-bottom: 25px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+/* Form */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #7dbf9a;
+  margin-bottom: 8px;
+  display: block;
+  font-size: 0.92rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: rgba(0, 255, 120, 0.07);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 255, 120, 0.15);
+}
+
+.form-group select option {
+  background: #011a0a;
+  color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  background: rgba(0, 255, 120, 0.14);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
+  border-color: rgba(0, 255, 120, 0.4);
+}
+
+/* Fieldset / Radio */
+fieldset.form-group {
+  border: 1px solid rgba(0, 255, 120, 0.25);
+  border-radius: 10px;
+  padding: 20px;
+  background: rgba(0, 255, 100, 0.05);
+  text-align: left;
+  margin-top: 15px;
+}
+
+legend {
+  font-weight: bold;
+  color: #00ff88;
+  text-shadow: 0 0 8px #00ff88;
+  padding: 0 6px;
+}
+
+fieldset div {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+fieldset label {
+  color: #cde8d8;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+input[type="radio"] {
+  accent-color: #00ff88;
+  margin-right: 10px;
+  transform: scale(1.2);
+}
+
+/* Buttons */
+button#predict-button,
+#validate-button {
+  background: linear-gradient(90deg, #00ff88, #00cc55);
+  color: #000;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  margin-top: 8px;
+}
+
+button#predict-button:hover,
+#validate-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 38px rgba(0, 255, 136, 0.55);
+}
+
+#validation-container {
+  margin-top: 20px;
+}
+
+/* Result */
+#result-container {
+  margin-top: 28px;
+  padding: 20px;
+  border-radius: 10px;
+  background: rgba(0, 15, 8, 0.7);
+  border: 1px solid rgba(0, 255, 120, 0.25);
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+#result-text {
+  font-size: 1.15rem;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+#result-text .highlight {
+  color: #00ff88;
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-shadow: 0 0 12px #00ff88;
+}
+
+/* Loader */
+.loader {
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-top: 5px solid #00ff88;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  animation: spin 1s linear infinite;
+  margin: 30px auto 0;
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatEffect {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 25px 20px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+}

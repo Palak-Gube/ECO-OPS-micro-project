@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoOps — Urban Sustainability Intelligence</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> ✅</head>
+<body>
+
+  <!-- Canvas background -->
+  <canvas id="stars"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <span>🌿 EcoOps</span>
+    </div>
+    <div class="nav-links">
+      <a href="#intro">About</a>
+      <a href="#explore">Insights</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay">
+      <h1>🏙️ Decode Your Building's Carbon Future</h1>
+      <p>EcoOps uses an AI-powered stacking ensemble to predict Energy Use Intensity (EUI) for NYC buildings — helping property owners and city planners stay ahead of Local Law 97 mandates.</p>
+<a href="/form" class="btn detect-btn">⚡ Predict EUI Now</a>
+
+    </div>
+  </section>
+
+  <!-- Introduction Section -->
+  <section id="intro" class="intro">
+    <h2>Every building tells an energy story</h2>
+    <br>
+    <p style="font-weight: 300; width: auto; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: 1.2rem; text-align: center;">
+      NYC buildings account for nearly 70% of the city's greenhouse gas emissions — yet predicting their energy behavior is complex. 
+      Age, borough, occupancy, and floor area all interact in non-linear ways.
+      EcoOps bridges the gap: enter your building's attributes and our stacked ML model returns a precise EUI forecast and an Environmental Efficiency Index (EEI).
+      <br><br>
+      <h3 style="font-size: 2rem;">"A greener city begins with knowing your building's true footprint."</h3>
+    </p>
+    <br><br>
+    <a href="/form" class="btn detect-btn">🌱 Analyze My Building</a>
+  </section>
+
+  <!-- Explore / Insights Section -->
+  <section id="explore" class="explore">
+    <h2>NYC Sustainability at a Glance</h2>
+    <div class="gallery">
+      <div class="stat-card">
+        <div class="stat-icon">🏢</div>
+        <div class="stat-value">1M+</div>
+        <div class="stat-label">NYC Tax Lots Analyzed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📉</div>
+        <div class="stat-value">40%</div>
+        <div class="stat-label">Required GHG Cut by 2030 (LL97)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🤖</div>
+        <div class="stat-value">0.90</div>
+        <div class="stat-label">Ensemble Model R² Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-value">EUI</div>
+        <div class="stat-label">Primary Metric: kBtu/ft²</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 EcoOps · AI-Driven Operational Sustainability for NYC · Powered by XGBoost + Random Forest Stacking Ensemble</p>
+  </footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+function goToForm() {
+  window.location.href = "/form";
+}
+</script>
+</body>
+</html>

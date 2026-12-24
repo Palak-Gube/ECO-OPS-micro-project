@@ -1,0 +1,24 @@
+{
+  "mode": "business_demo_max_score",
+  "rows_used": 89776,
+  "target": "Site EUI (kBtu/ft\u00b2)",
+  "r2": 0.9501377988274051,
+  "r2_percent": 95.01377988274051,
+  "mae": 2.065780853782174,
+  "rmse": 16.526625537745137,
+  "mse": 273.12935166484976,
+  "numeric_features": [
+    "Property GFA - Self-Reported (ft\u00b2)",
+    "Occupancy",
+    "Year Built",
+    "Source EUI (kBtu/ft\u00b2)",
+    "Weather Normalized Source EUI (kBtu/ft\u00b2)",
+    "Total (Location-Based) GHG Emissions Intensity (kgCO2e/ft\u00b2)",
+    "Electricity - Weather Normalized Site Electricity Intensity (Grid and Onsite Renewables) (kWh/ft\u00b2)",
+    "Natural Gas - Weather Normalized Site Natural Gas Intensity (therms/ft\u00b2)"
+  ],
+  "categorical_features": [
+    "Borough",
+    "Primary Property Type - Portfolio Manager-Calculated"
+  ]
+}
